@@ -1,0 +1,8 @@
+{
+  "name": "tinkertaps-site",
+  "private": true,
+  "description": "Static site for tinkertaps.courtrightco.com. No build step; tests only.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

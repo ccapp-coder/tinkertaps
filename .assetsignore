@@ -5,3 +5,5 @@ wrangler.jsonc
 node_modules
 .wrangler
 .gitignore
+package.json
+tests

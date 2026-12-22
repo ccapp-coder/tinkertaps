@@ -488,6 +488,7 @@
     .blog-card:hover .blog-link { gap:0.8rem; }
 
     /* ── NEWSLETTER ── */
+    .newsletter[hidden] { display:none !important; }
     .newsletter {
       padding:5rem 4rem; text-align:center;
       background:linear-gradient(135deg, #2A6B2D 0%, #1C4A1E 100%);
@@ -1230,8 +1231,17 @@
     </div>
   </section>
 
-  <!-- NEWSLETTER -->
-  <section class="newsletter">
+  <!-- NEWSLETTER: HIDDEN since 2026-12-22.
+       The form never sent or saved anything: handleNL() below only showed
+       "You're in!" and cleared the box. It stays hidden until sign-ups are
+       really saved. To turn it back on:
+         1. Make handleNL() send the address to a real email service and only
+            show the "You're in!" message after that service says it worked.
+         2. Name that service in privacy.html (section "This Website").
+         3. Remove the hidden attribute from this section.
+       The .newsletter[hidden] CSS rule keeps it hidden even if .newsletter
+       gets a display value later. -->
+  <section class="newsletter" hidden>
     <h2 class="newsletter-headline">Stay in the <em>loop.</em></h2>
     <p class="newsletter-sub">New activities, parenting reads, and TinkerTaps updates, straight to your inbox.</p>
     <form class="nl-form" onsubmit="handleNL(event)">
@@ -1319,6 +1329,10 @@
       entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("visible"); obs.unobserve(e.target); } });
     },{threshold:0.1});
     document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+    // Newsletter form: currently HIDDEN (see the NEWSLETTER comment in the
+    // page). This handler saves nothing. Before turning the form back on,
+    // send the address to the real email service here and show the
+    // "You're in!" message only once that request succeeds.
     function handleNL(e){
       e.preventDefault();
       if(!document.getElementById("nl-email").value) return;
