@@ -122,6 +122,30 @@
     }
     .btn-nav-dl:hover { background:#ffc929; transform:translateY(-1px); }
 
+    /* Phone and tablet menu: the text links are hidden at 960px and below. */
+    .nav-menu-btn {
+      display:none; width:44px; height:44px; padding:0 11px; border:0; border-radius:12px;
+      background:rgba(255,255,255,0.08); cursor:pointer;
+      flex-direction:column; justify-content:center; gap:5px;
+    }
+    .nav-menu-btn span { display:block; height:2px; border-radius:2px; background:#fff; transition:transform 0.2s, opacity 0.2s; }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .nav-menu {
+      position:fixed; left:0; right:0; z-index:199; top:var(--nav-h, 64px);
+      background:rgba(28,74,30,0.98); border-bottom:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 12px 24px rgba(0,0,0,0.25); padding:0.5rem 1.25rem 1rem;
+      display:flex; flex-direction:column;
+    }
+    .nav-menu[hidden] { display:none; }
+    .nav-menu a {
+      color:#fff; text-decoration:none; font-size:1.05rem; font-weight:500;
+      padding:0.85rem 0.25rem; border-bottom:1px solid rgba(255,255,255,0.08); min-height:44px;
+    }
+    .nav-menu a:last-child { border-bottom:0; color:var(--gold); font-weight:700; }
+    .nav-menu a:hover, .nav-menu a:focus-visible { color:var(--gold); }
+
     /* ── HERO ── */
     .hero {
       min-height:100vh;
@@ -147,6 +171,19 @@
     }
 
     .hero-left { position:relative; z-index:1; }
+    .hero-stores {
+      display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.1rem;
+      opacity:0; animation:fadeUp 0.7s 1.15s ease forwards;
+    }
+    .store-pill {
+      display:inline-flex; flex-direction:column; justify-content:center; min-height:48px;
+      padding:0.45rem 1.1rem; border-radius:12px; text-decoration:none; line-height:1.15;
+      background:#0b0b0b; color:#fff; border:1px solid rgba(255,255,255,0.25);
+      transition:border-color 0.2s, transform 0.18s;
+    }
+    .store-pill:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .store-pill-small { font-size:0.68rem; letter-spacing:0.04em; opacity:0.8; }
+    .store-pill-big { font-size:1.05rem; font-weight:600; }
     .hero-kicker {
       font-size:0.75rem; letter-spacing:0.3em; text-transform:uppercase;
       color:var(--gold); display:flex; align-items:center; gap:0.8rem;
@@ -517,6 +554,7 @@
     @media(max-width:960px){
       nav { padding:1rem 1.5rem; }
       .nav-right .nav-link { display:none; }
+      .nav-menu-btn { display:flex; }
       .hero { grid-template-columns:1fr; padding:7.5rem 2rem 5rem; }
       .hero-right { display:none; }
       .what { padding:5rem 2rem; }
@@ -672,6 +710,11 @@
       .nav-back::before{font-size:1rem}
       .nav-right{gap:0.6rem}
       .btn-nav-dl{padding:0.45rem 0.8rem;letter-spacing:0.06em;white-space:nowrap}
+      .nav-menu-btn{width:40px;height:40px;padding:0 10px;flex-shrink:0}
+      .nav-center{gap:0.5rem;min-width:0}
+      .nav-logo-img{width:32px;height:32px}
+      .tt-nav{font-size:1.15rem}
+      .btn-nav-dl{font-size:0.68rem}
       .hero{padding:6.5rem 1.25rem 4rem}
       .hero-kicker{letter-spacing:0.16em}
       .hero-clouds{display:none}
@@ -700,8 +743,18 @@
       <a href="#blog" class="nav-link">Blog</a>
       <a href="#quiz" class="nav-link">Quiz</a>
       <a href="/download" class="btn-nav-dl">Download Free</a>
+      <button class="nav-menu-btn" id="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
+  <div class="nav-menu" id="nav-menu" hidden>
+    <a href="/play">Play</a>
+    <a href="/shop">Shop</a>
+    <a href="#blog">Blog</a>
+    <a href="#quiz">Quiz</a>
+    <a href="/download">Download Free</a>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
@@ -718,6 +771,14 @@
       <div class="hero-ctas">
         <a href="/download" class="btn-primary">Download Free</a>
         <a href="/shop" class="btn-secondary">Visit Our Shop</a>
+      </div>
+      <div class="hero-stores" aria-label="Get TinkerTaps">
+        <a class="store-pill" href="https://apps.apple.com/us/app/tinkertaps/id6754849037" target="_blank" rel="noopener">
+          <span class="store-pill-small">Download on the</span><span class="store-pill-big">App Store</span>
+        </a>
+        <a class="store-pill" href="https://play.google.com/store/apps/details?id=com.courtrightcollective.tinkertaps&amp;utm_source=website&amp;utm_medium=home_hero&amp;utm_campaign=tinkertaps_site" target="_blank" rel="noopener">
+          <span class="store-pill-small">Get it on</span><span class="store-pill-big">Google Play</span>
+        </a>
       </div>
       <div class="hero-trust">
         <span class="trust-pill">100% Ad-Free</span>
@@ -1080,7 +1141,7 @@
               <button class="quiz-opt" data-score="3">Under 1 year</button>
               <button class="quiz-opt" data-score="3">1 – 2 years</button>
               <button class="quiz-opt" data-score="3">3 – 4 years</button>
-              <button class="quiz-opt" data-score="2">5 years or older</button>
+              <button class="quiz-opt" data-score="2" data-age="5plus">5 years or older</button>
             </div>
           </div>
 
@@ -1148,6 +1209,20 @@
             </div>
           </div>
           <a href="/download" class="btn-result">Download Free →</a>
+          <button class="btn-retake" onclick="retakeQuiz()">Retake Quiz</button>
+        </div>
+
+        <!-- RESULT: child is 5 or older (outside the app's 0 to 4 range) -->
+        <div class="quiz-result" id="quiz-result-older">
+          <div class="quiz-result-icon">🎒</div>
+          <h3 class="quiz-result-headline">Honestly? TinkerTaps is <em>probably too young</em> for your child.</h3>
+          <p class="quiz-result-body">
+            We built TinkerTaps for babies and toddlers, ages 0 to 4. The activities are simple on purpose: big shapes, gentle sounds, one tap at a time. Most kids 5 and up will outgrow it in a few minutes, and we'd rather tell you that now than have you download something that doesn't fit.
+          </p>
+          <p class="quiz-result-body">
+            If there's a baby or toddler in the house too, it's a great fit for them. And the shop is for any age: you can put your child's own drawing on a shirt, mug or tote.
+          </p>
+          <a href="/shop" class="btn-result">Visit the Shop →</a>
           <button class="btn-retake" onclick="retakeQuiz()">Retake Quiz</button>
         </div>
 
@@ -1222,6 +1297,24 @@
   <script>
     const nav = document.getElementById("nav");
     window.addEventListener("scroll", ()=>{ nav.classList.toggle("scrolled", window.scrollY>40); });
+
+    // ── PHONE MENU ──
+    (function(){
+      const btn = document.getElementById("nav-menu-btn");
+      const menu = document.getElementById("nav-menu");
+      if (!btn || !menu) return;
+      function setOpen(open){
+        document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+        btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+      }
+      btn.addEventListener("click", ()=> setOpen(menu.hidden));
+      menu.addEventListener("click", (e)=>{ if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("keydown", (e)=>{ if (e.key === "Escape" && !menu.hidden) { setOpen(false); btn.focus(); } });
+      document.addEventListener("click", (e)=>{ if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+      window.addEventListener("resize", ()=>{ if (window.innerWidth > 960 && !menu.hidden) setOpen(false); });
+    })();
     const obs = new IntersectionObserver(entries=>{
       entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("visible"); obs.unobserve(e.target); } });
     },{threshold:0.1});
@@ -1234,11 +1327,15 @@
     }
 
     // ── QUIZ LOGIC ──
+    // The app is built for ages 0 to 4, so the answer to the age question
+    // decides the result: 5 and up gets an honest "probably too young".
     let currentQ = 0;
     const totalQ = 5;
+    let olderChild = false;
 
     function selectAnswer(btn) {
       const q = btn.closest(".quiz-q");
+      if (q.dataset.q === "0") olderChild = btn.dataset.age === "5plus";
       q.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("selected"));
       btn.classList.add("selected");
       btn.style.pointerEvents = "none";
@@ -1268,7 +1365,7 @@
       document.getElementById("quiz-step").textContent = "Your result";
       document.getElementById("quiz-progress").style.width = "100%";
       document.getElementById("quiz-questions").style.display = "none";
-      const result = document.getElementById("quiz-result");
+      const result = document.getElementById(olderChild ? "quiz-result-older" : "quiz-result");
       result.classList.add("show");
     }
 
@@ -1278,6 +1375,8 @@
       document.getElementById("quiz-step").textContent = "Question 1 of 5";
       document.getElementById("quiz-questions").style.display = "block";
       document.getElementById("quiz-result").classList.remove("show");
+      document.getElementById("quiz-result-older").classList.remove("show");
+      olderChild = false;
       document.querySelectorAll(".quiz-q").forEach(q => {
         q.classList.remove("active");
         q.querySelectorAll(".quiz-opt").forEach(b => {

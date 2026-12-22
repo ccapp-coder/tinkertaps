@@ -1,0 +1,24 @@
+// Static site for tinkertaps.courtrightco.com (the Worker named "tinkertaps").
+// /shop*, /cart and /api/* are routed to the separate tinkertaps-shop-api
+// Worker on the zone, so they never reach this one.
+//
+// not_found_handling "404-page" serves /404.html with a real 404 status for any
+// path that has no file. Without it the site answered unknown paths with an
+// empty 404.
+//
+// CHECK BEFORE MERGING: this file was added on 2026-12-22. The live Worker was
+// deployed without a config file in this repo, so confirm in the Cloudflare
+// dashboard (Workers, tinkertaps, Settings, Build) that its build runs
+// `npx wrangler deploy` from the repo root, and that the name and
+// compatibility date below match it.
+{
+  "name": "tinkertaps",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

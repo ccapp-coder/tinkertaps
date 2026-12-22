@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Page not found | TinkerTaps</title>
+  <meta name="description" content="We couldn't find that page. Here are the places most people are looking for."/>
+  <meta name="robots" content="noindex"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231C4A1E'/><text x='16' y='23' font-family='Georgia' font-size='16' font-weight='bold' fill='%23F0B800' text-anchor='middle'>TT</text></svg>"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;700&family=Fredoka+One&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --forest:    #1C4A1E;
+      --forest-md: #2A6B2D;
+      --forest-lt: #3D8B41;
+      --gold:      #F0B800;
+      --gold-dk:   #C89000;
+      --wood:      #C8874A;
+      --wood-pale: #F5DFB8;
+      --cream:     #FEFAF2;
+      --ink:       #1A2A1C;
+      --smoke:     #6B7B6C;
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:"Outfit",sans-serif; background:var(--cream); color:var(--ink); }
+
+    nav {
+      position:sticky; top:0; z-index:100;
+      padding:1rem 4rem;
+      background:rgba(28,74,30,0.97); backdrop-filter:blur(14px);
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    .nav-back { font-size:0.75rem; font-weight:400; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.5); text-decoration:none; display:flex; align-items:center; gap:0.5rem; transition:color 0.2s; }
+    .nav-back::before { content:"←"; }
+    .nav-back:hover { color:var(--gold); }
+    .nav-logo { font-family:"Fredoka One",cursive; font-size:1.4rem; letter-spacing:0.02em; text-decoration:none; }
+    .nav-logo .c1{color:#E53935} .nav-logo .c2{color:#FB8C00} .nav-logo .c3{color:#F9A825}
+    .nav-logo .c4{color:#43A047} .nav-logo .c5{color:#1E88E5} .nav-logo .c6{color:#8E24AA}
+    .nav-logo .c7{color:#E91E63} .nav-logo .c8{color:#00ACC1} .nav-logo .c9{color:#7CB342} .nav-logo .c10{color:#FFB300}
+    .btn-nav { padding:0.5rem 1.4rem; background:var(--gold); color:var(--ink); font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; border-radius:100px; }
+    .btn-nav:hover { background:var(--gold-dk); color:#fff; }
+
+    .hero {
+      padding:5rem 4rem 4rem;
+      background:linear-gradient(160deg,#1C4A1E 0%,#2A6B2D 50%,#1A3A1C 100%);
+      position:relative; overflow:hidden;
+    }
+    .hero::before { content:""; position:absolute; inset:0; background-image:radial-gradient(circle,rgba(255,255,255,0.03) 1px,transparent 1px); background-size:28px 28px; pointer-events:none; }
+    .hero-inner { max-width:800px; margin:0 auto; position:relative; z-index:1; }
+    .hero-label { font-size:0.75rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:0.8rem; margin-bottom:1.4rem; }
+    .hero-label::before { content:""; width:2rem; height:1px; background:var(--gold); display:block; }
+    .hero h1 { font-family:"Cormorant Garamond",serif; font-weight:300; font-size:clamp(2.5rem,5vw,4.5rem); line-height:1; color:#fff; margin-bottom:0.8rem; }
+    .hero h1 em { font-style:italic; color:var(--gold); }
+    .hero-meta { font-size:0.82rem; color:rgba(255,255,255,0.45); }
+
+    .content { max-width:800px; margin:0 auto; padding:5rem 4rem; }
+
+    /* Core statement */
+    .core-statement {
+      background:var(--forest);
+      border-radius:12px;
+      padding:2.5rem 3rem;
+      margin-bottom:3rem;
+      text-align:center;
+    }
+    .core-statement h2 {
+      font-family:"Cormorant Garamond",serif; font-weight:300;
+      font-size:clamp(1.6rem,3vw,2.4rem); color:#fff; line-height:1.2; margin-bottom:0.8rem;
+    }
+    .core-statement h2 em { font-style:italic; color:var(--gold); }
+    .core-statement p { font-size:0.93rem; font-weight:300; color:rgba(255,255,255,0.6); line-height:1.7; }
+
+    h3 { font-family:"Outfit",sans-serif; font-weight:600; font-size:0.9rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink); margin:2.5rem 0 0.8rem; padding-bottom:0.6rem; border-bottom:1px solid rgba(42,107,45,0.2); }
+    p { font-size:0.95rem; font-weight:300; color:#3d4a3e; line-height:1.8; margin-bottom:1.2rem; }
+    ul { margin:0.5rem 0 1.2rem 1.2rem; }
+    ul li { font-size:0.95rem; font-weight:300; color:#3d4a3e; margin-bottom:0.5rem; line-height:1.7; }
+    a { color:var(--forest-md); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    strong { color:var(--ink); font-weight:500; }
+
+    .effective-date { display:inline-block; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--forest-md); margin-bottom:2.5rem; padding:0.4rem 1rem; background:rgba(42,107,45,0.08); border:1px solid rgba(42,107,45,0.2); border-radius:100px; }
+
+    /* Version cards */
+    .version-cards { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin:2rem 0; }
+    .version-card { background:var(--wood-pale); border:1px solid rgba(200,135,74,0.2); border-radius:10px; padding:2rem; }
+    .version-card h4 { font-family:"Outfit",sans-serif; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--forest); margin-bottom:0.8rem; }
+    .version-card .version-num { font-size:0.75rem; color:var(--smoke); margin-bottom:1rem; }
+    .version-card p { font-size:0.93rem; margin-bottom:0; color:var(--ink); font-weight:400; }
+
+    .contact-box { background:var(--forest); border-radius:10px; padding:2rem 2.2rem; margin-top:3rem; }
+    .contact-box p { color:rgba(255,255,255,0.7); margin-bottom:0; }
+    .contact-box a { color:var(--gold); }
+    .contact-box strong { color:#fff; }
+
+    footer { background:#163018; padding:3rem 4rem 2rem; border-top:1px solid rgba(255,255,255,0.06); text-align:center; }
+    .footer-links { display:flex; justify-content:center; gap:2rem; margin-bottom:1rem; flex-wrap:wrap; }
+    .footer-links a { font-size:0.75rem; color:rgba(255,255,255,0.4); text-decoration:none; transition:color 0.2s; }
+    .footer-links a:hover { color:var(--gold); }
+    .footer-copy { font-size:0.75rem; color:rgba(255,255,255,0.25); }
+
+    @media(max-width:768px){
+      nav { padding:1rem 1.5rem; }
+      .hero { padding:4rem 1.5rem 3rem; }
+      .content { padding:3rem 1.5rem; }
+      .version-cards { grid-template-columns:1fr; }
+      .core-statement { padding:2rem 1.5rem; }
+      footer { padding:2.5rem 1.5rem 2rem; }
+    }
+      @media (max-width:480px){
+      nav { padding:0.85rem 1rem; gap:0.5rem; }
+      nav > a { min-width:0; }
+      .nav-back { letter-spacing:0.06em; }
+      .nav-logo { font-size:1.15rem; }
+      .btn-nav { padding:0.5rem 0.85rem; letter-spacing:0.04em; white-space:nowrap; }
+    }
+    body { overflow-wrap:anywhere; }
+</style>
+  <style>
+    .nf-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin:2rem 0 1rem; }
+    .nf-link { display:block; padding:1.2rem 1.3rem; border-radius:12px; background:var(--wood-pale); border:1px solid rgba(200,135,74,0.2); text-decoration:none; color:var(--forest); }
+    .nf-link strong { display:block; font-size:1.05rem; margin-bottom:0.25rem; }
+    .nf-link span { font-size:0.9rem; color:var(--smoke); }
+    .nf-link:hover { border-color:var(--gold); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-back" href="/">TinkerTaps</a>
+    <a class="nav-logo" href="/">
+      <span class="c1">T</span><span class="c2">i</span><span class="c3">n</span><span class="c4">k</span><span class="c5">e</span><span class="c6">r</span><span class="c7">T</span><span class="c8">a</span><span class="c9">p</span><span class="c10">s</span>
+    </a>
+    <a href="/download" class="btn-nav">Download Free</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="hero-label">404</p>
+      <h1>Oops, this page <em>wandered off.</em></h1>
+      <p class="hero-meta">Like a toddler at the grocery store. It happens.</p>
+    </div>
+  </div>
+
+  <div class="content">
+    <p>We couldn't find the page you asked for. It may have moved, or the link may have a typo. Here's where most people are headed:</p>
+    <div class="nf-links">
+      <a class="nf-link" href="/"><strong>Home</strong><span>What TinkerTaps is and who it's for</span></a>
+      <a class="nf-link" href="/download"><strong>Download the app</strong><span>Free on iPhone, iPad and Android</span></a>
+      <a class="nf-link" href="/shop"><strong>The shop</strong><span>Your kid's art on a shirt, mug or tote</span></a>
+      <a class="nf-link" href="/play"><strong>Play</strong><span>Try a few activities in your browser</span></a>
+      <a class="nf-link" href="/faq"><strong>FAQ</strong><span>Answers for parents</span></a>
+    </div>
+    <p>Still stuck? Email <a href="mailto:support@courtrightco.com">support@courtrightco.com</a> and a real person will help.</p>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/faq">FAQ</a>
+      <a href="/download">Download</a>
+      <a href="https://courtrightco.com" target="_blank">Courtright Collective</a>
+    </div>
+    <p class="footer-copy">© 2026 Courtright Collective LLC. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

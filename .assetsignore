@@ -1,0 +1,7 @@
+# Files in the repo that must not be served as part of the site.
+.git
+.assetsignore
+wrangler.jsonc
+node_modules
+.wrangler
+.gitignore
