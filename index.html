@@ -36,7 +36,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MobileApplication","name":"TinkerTaps","operatingSystem":"iOS, Android, Amazon","applicationCategory":"EducationApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Ad-free music and sensory play app for babies and toddlers ages 0-4, with 20 instruments and 21 calm activities.","url":"https://tinkertaps.courtrightco.com","author":{"@type":"Organization","name":"Courtright Collective LLC"}}
   </script>
-  <link rel="preload" as="image" href="ss01.webp" type="image/webp" media="(min-width: 961px)" fetchpriority="high"/>
+  <link rel="preload" as="image" href="hero-music.webp" type="image/webp" media="(min-width: 961px)" fetchpriority="high"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;700&family=Fredoka+One&display=swap" rel="stylesheet"/>
@@ -314,11 +314,10 @@
       transition:transform 0.3s, box-shadow 0.3s; position:relative;
     }
     .ss-card:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(0,0,0,0.4); }
-    .ss-card img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
+    .ss-card img { width:100%; display:block; aspect-ratio:2868/1320; object-fit:cover; }
+    .ss-card { background:#12351a; }
     .ss-label {
-      position:absolute; bottom:0; left:0; right:0;
-      padding:0.75rem 1rem;
-      background:linear-gradient(0deg, rgba(22,62,24,0.92) 0%, transparent 100%);
+      padding:0.75rem 1rem; background:#12351a;
       font-size:0.75rem; font-weight:500; letter-spacing:0.1em;
       text-transform:uppercase; color:#fff;
     }
@@ -343,11 +342,12 @@
     .game-card:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(0,0,0,0.4); }
     .game-card img { width:100%; display:block; aspect-ratio:2868/1320; object-fit:cover; }
     .game-card figcaption {
-      position:absolute; bottom:0; left:0; right:0; padding:0.75rem 1rem;
-      background:linear-gradient(0deg, rgba(22,62,24,0.92) 0%, transparent 100%);
+      padding:0.75rem 1rem; background:#12351a;
       font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:#fff;
     }
     .game-card figcaption span { color:var(--gold); }
+    .screenshots { padding-bottom:1.75rem; }
+    #instruments { padding-bottom:1rem; }
     .gallery-hint {
       max-width:1100px; margin:1rem auto 0; padding:0 4rem;
       font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--lime);
@@ -791,7 +791,10 @@
       <div class="hero-ss-wrap">
         <div class="float-chip fc1">🌟 <strong>Ad-Free</strong> Always</div>
         <div class="float-chip fc2">🎨 Turn art into a <strong>T-Shirt!</strong></div>
-        <picture><source type="image/webp" srcset="ss01.webp"/><img class="hero-ss" src="ss01.jpg" alt="TinkerTaps app home screen" width="960" height="442" decoding="async"/></picture>
+        <div class="hero-duo">
+          <picture><source type="image/webp" srcset="hero-music.webp"/><img class="hero-ss hero-a" src="hero-music.jpg" alt="Drum kit on the Music side of TinkerTaps" width="960" height="442" decoding="async"/></picture>
+          <picture><source type="image/webp" srcset="hero-sensory.webp"/><img class="hero-ss hero-b" src="hero-sensory.jpg" alt="Smiling balloons on the Sensory side of TinkerTaps" width="960" height="442" decoding="async"/></picture>
+        </div>
       </div>
     </div>
   </section>
@@ -844,6 +847,8 @@
     /* hero screenshot gentle bob + warm glow */
     .hero-ss{position:relative;z-index:1;animation:heroBob 6s ease-in-out infinite}
     .hero-ss-wrap .float-chip{z-index:4}
+    .hero-duo .hero-a{width:92%;margin-left:0}
+    .hero-duo .hero-b{width:92%;margin:-6% 0 0 8%;z-index:2;animation-delay:-3s}
     @keyframes heroBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
     .hero-ss-wrap::after{content:"";position:absolute;inset:-10% -8%;z-index:-1;border-radius:34px;
       background:radial-gradient(ellipse at 50% 55%, rgba(240,184,0,0.30), rgba(240,184,0,0) 68%);
@@ -948,53 +953,98 @@
         <h2 class="what-headline">Screen time that<br><em>supports</em> your child,<br>not just occupies them.</h2>
       </div>
       <div class="what-body reveal" style="transition-delay:0.1s">
-        <p>TinkerTaps gives parents a <strong>mobile app of thoughtfully designed sensory and hand-eye coordination activities</strong> they can take anywhere: the grocery store, grandma's house, a long car ride.</p>
+        <p>TinkerTaps gives parents a <strong>mobile app of instruments and calm sensory activities</strong> they can take anywhere: the grocery store, grandma's house, a long car ride.</p>
         <p>Most toddler apps are built around <strong>engagement metrics</strong>. TinkerTaps is built around child development. Every parent who's handed their kid a phone knows the difference when they feel it.</p>
         <p>We're a family of four, not a big tech company. <strong>No ads, no overstimulation</strong>, no loud design choices made to maximize time-on-screen. Just something we'd actually hand our own kids.</p>
       </div>
     </div>
   </section>
 
-  <!-- SCREENSHOTS -->
-  <section class="screenshots" id="activities">
+  <!-- MUSIC SIDE -->
+  <section class="screenshots" id="music">
     <div class="screenshots-header reveal">
-      <p class="section-label label-gold">Inside the App</p>
-      <h2 class="screenshots-headline">20 instruments. 21 activities. <em>One curious kid.</em></h2>
+      <p class="section-label label-gold">The Music Side</p>
+      <h2 class="screenshots-headline">20 instruments for <em>the loud part of the day.</em></h2>
     </div>
     <div class="screenshots-grid reveal">
       <div class="ss-card">
-        <picture><source type="image/webp" srcset="ss07.webp"/><img loading="lazy" src="ss07.jpg" alt="Tiny Town activity" width="800" height="368" decoding="async"/></picture>
-        <div class="ss-label"><span>Explore</span> · Tiny Town</div>
+        <picture><source type="image/webp" srcset="music-mallets.webp"/><img src="music-mallets.jpg" loading="lazy" alt="Mallets instrument" width="800" height="368" decoding="async"/></picture>
+        <div class="ss-label"><span>Tap</span> · Mallets</div>
       </div>
       <div class="ss-card">
-        <picture><source type="image/webp" srcset="ss05.webp"/><img loading="lazy" src="ss05.jpg" alt="Animal Cafe activity" width="800" height="368" decoding="async"/></picture>
-        <div class="ss-label"><span>Serve</span> · Animal Caf&eacute;</div>
+        <picture><source type="image/webp" srcset="music-drum-kit.webp"/><img src="music-drum-kit.jpg" loading="lazy" alt="Drum Kit instrument" width="800" height="368" decoding="async"/></picture>
+        <div class="ss-label"><span>Drum</span> · Drum Kit</div>
       </div>
       <div class="ss-card">
-        <picture><source type="image/webp" srcset="ss12.webp"/><img loading="lazy" src="ss12.jpg" alt="Lights activity" width="800" height="368" decoding="async"/></picture>
-        <div class="ss-label"><span>Glow</span> · Lights</div>
+        <picture><source type="image/webp" srcset="music-animal-band.webp"/><img src="music-animal-band.jpg" loading="lazy" alt="Animal Band instrument" width="800" height="368" decoding="async"/></picture>
+        <div class="ss-label"><span>Sing</span> · Animal Band</div>
       </div>
     </div>
   </section>
-
-  <!-- GAME GALLERY -->
-  <section class="game-gallery" id="games">
-    <div class="gallery-header reveal">
-      <p class="section-label label-gold">More To Explore</p>
-      <h2 class="screenshots-headline">Swipe through <em>every little game</em></h2>
+  <section class="game-gallery" id="instruments" aria-label="More instruments">
+    <div class="gallery-track reveal" tabindex="0">
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-piano.webp"/><img src="music-piano.jpg" loading="lazy" alt="Piano instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Tap</span> · Piano</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-percussion.webp"/><img src="music-percussion.jpg" loading="lazy" alt="Percussion Board instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Shake</span> · Percussion Board</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-acoustic-guitar.webp"/><img src="music-acoustic-guitar.jpg" loading="lazy" alt="Acoustic Guitar instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Strum</span> · Acoustic Guitar</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-electric-guitar.webp"/><img src="music-electric-guitar.jpg" loading="lazy" alt="Electric Guitar instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Strum</span> · Electric Guitar</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-ukulele.webp"/><img src="music-ukulele.jpg" loading="lazy" alt="Ukulele, Banjo &amp; Mandolin instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Strum</span> · Ukulele, Banjo &amp; Mandolin</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-violin.webp"/><img src="music-violin.jpg" loading="lazy" alt="Violin &amp; Cello instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Bow</span> · Violin &amp; Cello</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-harp.webp"/><img src="music-harp.jpg" loading="lazy" alt="Harp instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Pluck</span> · Harp</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-hand-drums.webp"/><img src="music-hand-drums.jpg" loading="lazy" alt="Hand Drums instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Drum</span> · Hand Drums</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-bells.webp"/><img src="music-bells.jpg" loading="lazy" alt="Bells instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Ring</span> · Bells</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-island-tones.webp"/><img src="music-island-tones.jpg" loading="lazy" alt="Island Tones instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Tap</span> · Island Tones</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-brass.webp"/><img src="music-brass.jpg" loading="lazy" alt="Brass instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Toot</span> · Brass</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-woodwinds.webp"/><img src="music-woodwinds.jpg" loading="lazy" alt="Woodwinds instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Toot</span> · Woodwinds</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-synth.webp"/><img src="music-synth.jpg" loading="lazy" alt="Synth Keyboard instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Play</span> · Synth Keyboard</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-theremin.webp"/><img src="music-theremin.jpg" loading="lazy" alt="Space Theremin instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Glide</span> · Space Theremin</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-choir.webp"/><img src="music-choir.jpg" loading="lazy" alt="Choir instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Sing</span> · Choir</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-dj-booth.webp"/><img src="music-dj-booth.jpg" loading="lazy" alt="DJ Booth instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Mix</span> · DJ Booth</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="music-loop-machine.webp"/><img src="music-loop-machine.jpg" loading="lazy" alt="Loop Machine instrument" width="800" height="368" decoding="async"/></picture><figcaption><span>Loop</span> · Loop Machine</figcaption></figure>
     </div>
-    <div class="gallery-track reveal">
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss02.webp"/><img src="ss02.jpg" loading="lazy" alt="Shape Sorter activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Match</span> · Shape Sorter</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss03.webp"/><img src="ss03.jpg" loading="lazy" alt="Building Blocks activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Build</span> · Building Blocks</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss04.webp"/><img src="ss04.jpg" loading="lazy" alt="Bead Sorting activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Sort</span> · Bead Sorting</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss06.webp"/><img src="ss06.jpg" loading="lazy" alt="Marble Drop activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Drop</span> · Marble Drop</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss08.webp"/><img src="ss08.jpg" loading="lazy" alt="Water Pour activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Pour</span> · Water Pour</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss09.webp"/><img src="ss09.jpg" loading="lazy" alt="Color Mixing activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Mix</span> · Color Mixing</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss10.webp"/><img src="ss10.jpg" loading="lazy" alt="Rocket activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Fly</span> · Rocket</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss11.webp"/><img src="ss11.jpg" loading="lazy" alt="Ball and Shapes activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Bounce</span> · Ball &amp; Shapes</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss13.webp"/><img src="ss13.jpg" loading="lazy" alt="Peek-a-Boo activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Peek</span> · Peek-a-Boo</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss14.webp"/><img src="ss14.jpg" loading="lazy" alt="Balloon Sky activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Float</span> · Balloon Sky</figcaption></figure>
-      <figure class="game-card"><picture><source type="image/webp" srcset="ss15.webp"/><img src="ss15.jpg" loading="lazy" alt="Arts and Crafts activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Create</span> · Arts &amp; Crafts</figcaption></figure>
+    <p class="gallery-hint reveal">Swipe to explore →</p>
+  </section>
+
+  <!-- SENSORY SIDE -->
+  <section class="screenshots" id="activities">
+    <div class="screenshots-header reveal">
+      <p class="section-label label-gold">The Sensory Side</p>
+      <h2 class="screenshots-headline">21 calm activities for <em>the quiet part.</em></h2>
+    </div>
+    <div class="screenshots-grid reveal">
+      <div class="ss-card">
+        <picture><source type="image/webp" srcset="play-balloon-sky.webp"/><img src="play-balloon-sky.jpg" loading="lazy" alt="Balloon Sky activity" width="800" height="368" decoding="async"/></picture>
+        <div class="ss-label"><span>Pop</span> · Balloon Sky</div>
+      </div>
+      <div class="ss-card">
+        <picture><source type="image/webp" srcset="play-animal-cafe.webp"/><img src="play-animal-cafe.jpg" loading="lazy" alt="Animal Caf&eacute; activity" width="800" height="368" decoding="async"/></picture>
+        <div class="ss-label"><span>Serve</span> · Animal Caf&eacute;</div>
+      </div>
+      <div class="ss-card">
+        <picture><source type="image/webp" srcset="play-tiny-town.webp"/><img src="play-tiny-town.jpg" loading="lazy" alt="Tiny Town activity" width="800" height="368" decoding="async"/></picture>
+        <div class="ss-label"><span>Explore</span> · Tiny Town</div>
+      </div>
+    </div>
+  </section>
+  <section class="game-gallery" id="games" aria-label="More activities">
+    <div class="gallery-track reveal" tabindex="0">
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-squish-bag.webp"/><img src="play-squish-bag.jpg" loading="lazy" alt="Squish Bag activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Squish</span> · Squish Bag</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-fidget.webp"/><img src="play-fidget.jpg" loading="lazy" alt="Fidget activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Spin</span> · Fidget</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-ball-shapes.webp"/><img src="play-ball-shapes.jpg" loading="lazy" alt="Ball &amp; Shapes activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Bounce</span> · Ball &amp; Shapes</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-lights.webp"/><img src="play-lights.jpg" loading="lazy" alt="Lights activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Glow</span> · Lights</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-ring-wire.webp"/><img src="play-ring-wire.jpg" loading="lazy" alt="Ring on a Wire activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Slide</span> · Ring on a Wire</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-peek-a-boo.webp"/><img src="play-peek-a-boo.jpg" loading="lazy" alt="Peek-a-Boo activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Peek</span> · Peek-a-Boo</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-color-abyss.webp"/><img src="play-color-abyss.jpg" loading="lazy" alt="Color Abyss activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Drift</span> · Color Abyss</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-bubble-wrap.webp"/><img src="play-bubble-wrap.jpg" loading="lazy" alt="Bubble Wrap activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Pop</span> · Bubble Wrap</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-shape-sorter.webp"/><img src="play-shape-sorter.jpg" loading="lazy" alt="Shape Sorter activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Match</span> · Shape Sorter</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-chalkboard.webp"/><img src="play-chalkboard.jpg" loading="lazy" alt="Chalkboard activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Draw</span> · Chalkboard</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-building-blocks.webp"/><img src="play-building-blocks.jpg" loading="lazy" alt="Building Blocks activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Build</span> · Building Blocks</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-bead-sorting.webp"/><img src="play-bead-sorting.jpg" loading="lazy" alt="Bead Sorting activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Sort</span> · Bead Sorting</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-arts-crafts.webp"/><img src="play-arts-crafts.jpg" loading="lazy" alt="Arts &amp; Crafts activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Create</span> · Arts &amp; Crafts</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-marble-drop.webp"/><img src="play-marble-drop.jpg" loading="lazy" alt="Marble Drop activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Drop</span> · Marble Drop</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-water-pour.webp"/><img src="play-water-pour.jpg" loading="lazy" alt="Water Pour activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Pour</span> · Water Pour</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-color-mixing.webp"/><img src="play-color-mixing.jpg" loading="lazy" alt="Color Mixing activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Mix</span> · Color Mixing</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-tangle-tubes.webp"/><img src="play-tangle-tubes.jpg" loading="lazy" alt="Tangle Tubes activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Follow</span> · Tangle Tubes</figcaption></figure>
+      <figure class="game-card"><picture><source type="image/webp" srcset="play-rocket.webp"/><img src="play-rocket.jpg" loading="lazy" alt="Rocket activity" width="800" height="368" decoding="async"/></picture><figcaption><span>Fly</span> · Rocket</figcaption></figure>
     </div>
     <p class="gallery-hint reveal">Swipe to explore →</p>
   </section>
